@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Personal settings and secrets
+.env
+
+# Data and large outputs (kept outside git)
+data/*
+!data/README.md
+outputs/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.npy
+*.npz
+*.h5
+*.zip
+*.tar
+*.tar.gz
+
+# Images (only final figures in results/figures are allowed)
+*.png
+*.jpg
+*.jpeg
+!results/figures/*.png
+
+# Logs
+wandb/
+runs/
+lightning_logs/
+*.log
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

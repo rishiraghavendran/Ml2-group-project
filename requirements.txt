@@ -1,0 +1,23 @@
+# Core
+torch>=2.1
+torchvision>=0.16
+numpy
+pandas
+scipy
+scikit-learn
+pillow
+pyyaml
+python-dotenv
+tqdm
+matplotlib
+
+# Models
+timm>=0.9            # resnet50.a1_in1k, deit_small_patch16_224.fb_in1k
+transformers>=4.40   # facebook/dinov2-base, microsoft/rad-dino
+
+# Explanations
+captum               # Integrated Gradients, occlusion
+grad-cam             # pytorch-grad-cam (imported as pytorch_grad_cam)
+# Transformer relevance propagation (Chefer et al., 2021) is not on PyPI:
+# adapt the code from https://github.com/hila-chefer/Transformer-Explainability
+# into src/explain/ and note the source in the file header.

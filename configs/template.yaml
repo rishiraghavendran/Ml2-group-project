@@ -1,0 +1,35 @@
+# Template for one training run. Copy to configs/<model>_p<level>_s<seed>.yaml
+# Example name: resnet50_p50_s1.yaml
+
+run_name: resnet50_p50_s1
+
+model:
+  name: resnet50          # resnet50 | deit_s | dinov2_b | rad_dino
+  pair: architecture      # architecture | domain_adaptation
+  # Weights used for each name (see src/train/models.py):
+  #   resnet50  -> timm "resnet50.a1_in1k"
+  #   deit_s    -> timm "deit_small_patch16_224.fb_in1k"
+  #   dinov2_b  -> Hugging Face "facebook/dinov2-base"
+  #   rad_dino  -> Hugging Face "microsoft/rad-dino"
+
+data:
+  task: cardiomegaly
+  shortcut_level: 50      # p in percent: 0 | 50 | 100
+  image_size: 224
+  negatives_per_positive: 3
+  split_seed: 42          # fixed for ALL runs, never change
+
+training:
+  seed: 1                 # 1 | 2 | 3 (extra seeds only at p = 50)
+  lr: 1.0e-4              # chosen once per model from the clean grid, then fixed
+  batch_size: 32
+  max_epochs: 10
+  warmup_epochs: 1
+  weight_decay: 0.05
+  early_stopping_metric: val_auroc_clean
+  early_stopping_patience: 3
+
+output:
+  # Relative to OUTPUT_ROOT in .env
+  checkpoint_dir: checkpoints/${run_name}
+  predictions_file: predictions/${run_name}.csv

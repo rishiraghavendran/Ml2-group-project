@@ -26,7 +26,9 @@ Nothing in this folder except this file is committed. Set the real locations in 
 DATA_ROOT/
   images_224/                 resized images
   splits/cardiomegaly_split.csv
-  train_sets/p0/  p50/  p100/ tagged training images (or an index of which are tagged)
-  test_sets/original/ tag/ control/
+  (training tags are applied on the fly from the tag_p50 / tag_p100 columns)
+  test_sets/original/  tag/  control/
   masks/tag_mask.npy  control_mask.npy
+  previews/tag_preview.png
+  test_sets/groups.csv
 ```

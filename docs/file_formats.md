@@ -12,6 +12,9 @@ All large files live under `OUTPUT_ROOT` or `DATA_ROOT` (set in `.env`), never i
 | `patient_id` | int | `13` | needed for patient-level bootstrapping |
 | `label` | int | `1` | 1 = Cardiomegaly, 0 = not |
 | `split` | str | `train` | `train` / `val` / `test` |
+| `view` | str | `PA` | X-ray view (`PA` or `AP`) |
+| `tag_p50` | bool | `True` | train positives tagged at p = 50% (exactly half) |
+| `tag_p100` | bool | `True` | train positives tagged at p = 100% (all) |
 | `in_explain_set` | bool | `True` | one of the fixed 300 test images |
 | `in_occlusion_set` | bool | `False` | one of the 100-image occlusion subset |
 
@@ -38,10 +41,14 @@ One row per test image per version.
 - Maps produced at patch resolution (e.g. 14x14 for DeiT-S, 16x16 for DINO models) are upsampled bilinearly to 224x224 before saving.
 - `method` is one of: `gradcam`, `ig`, `lrp`, `rollout`, `occlusion`.
 
-## 4. Tag masks — `DATA_ROOT/masks/tag_mask.npy` and `control_mask.npy` (Rishi)
+## 4. Tag masks and test sets (Rishi)
 
-- `bool` arrays of shape `(224, 224)`, `True` where the tag (or control patch) is.
-- The tag is always at the same position, so one mask serves all images.
+- `DATA_ROOT/masks/tag_mask.npy`: `bool (224, 224)`, `True` on the tag's text pixels.
+- `DATA_ROOT/masks/control_mask.npy`: `bool (224, 224)`, `True` on the tag's bounding box (the control patch). Stage B can use the text pixels or this box as the "tag region"; the box suits coarse heatmaps (Lisanne fixes the choice in the analysis plan).
+- The tag is always at the same position, so one mask serves all images. Code: `src/data/tags.py`.
+- `DATA_ROOT/test_sets/{original,tag,control}/<image_id>`: 224x224 grayscale PNGs for every test image.
+- `DATA_ROOT/test_sets/groups.csv`: `image_id, patient_id, label, in_explain_set, in_occlusion_set, aligned_version, conflicting_version`.
+- Easiest for everyone: load images with `src.data.dataset.CXRDataset`, which applies the right version and normalisation.
 
 ## 5. Result tables — `results/*.csv` (Sakshi, Lisanne)
 

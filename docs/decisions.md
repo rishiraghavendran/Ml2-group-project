@@ -4,4 +4,8 @@ Record every decision that changes the plan, a frozen item or a shared format. N
 
 | Date | Decision | Why | Agreed by |
 | --- | --- | --- | --- |
+| 2026-12-29 | Views: PA only by default (`make_split --views PA`). TO CONFIRM by the group | AP images (often bedridden patients) make the heart look larger and could act as a second, unplanned shortcut for Cardiomegaly | Proposed by Rishi |
+| 2026-12-29 | Tag = "CXR-ROOM1", black, FreeMonoBold, size 13 at (14, 196) on 224x224; scaled from Sun et al. (2023), who use size 18 at (20, 280) on 320x320 | Keeps the planted shortcut comparable with the paper we extend | Proposed by Rishi; freezes once the data PR is merged |
+| 2026-12-29 | Control patch = tag bounding box filled with the mean intensity of that box in the tagged image | Same size, position and mean intensity as the tag, without the text pattern | Proposed by Rishi |
+| 2026-12-29 | Tag applied after augmentation; p = 50% tags exactly half of training positives; validation never tagged | Tag position fixed for counterfactuals; exact shares; clean early stopping | Proposed by Rishi |
 | 2026-12-17 | Repository created; plan = revised proposal (17 Dec) | Start of implementation | Whole group |

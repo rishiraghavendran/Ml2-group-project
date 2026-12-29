@@ -14,8 +14,8 @@ Run these in order, from the repository root, with your `.env` filled in.
 
 ## Design choices (recorded in docs/decisions.md)
 
-- **Tag**: text "CXR-ROOM1", black, FreeMonoBold, scaled from Sun et al.'s 320 px settings to 224 px (size 13 at x=14, y=196). The font file is in `assets/fonts/`.
-- **Control patch**: the tag's bounding box filled with one grey value equal to the mean of that box in the tagged image.
+- **Tag**: text "CXR-ROOM1", black, FreeMonoBold, scaled from Sun et al.'s 320 px settings to 224 px (size 13 at x=14, y=196), drawn on a small white label box so it is visible on dark and bright corners alike. The font file is in `assets/fonts/`.
+- **Control patch**: the label box filled with one grey value equal to the mean of that box in the tagged image.
 - **Tag added after augmentation**, so it never moves, rotates or changes brightness.
 - **Exact shares**: p = 50% tags exactly half of the training positives (fixed seed), not "each with probability 0.5".
 - **Validation is never tagged**, so early stopping uses clean validation AUROC.

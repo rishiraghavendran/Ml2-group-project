@@ -43,8 +43,9 @@ One row per test image per version.
 
 ## 4. Tag masks and test sets (Rishi)
 
-- `DATA_ROOT/masks/tag_mask.npy`: `bool (224, 224)`, `True` on the tag's text pixels.
-- `DATA_ROOT/masks/control_mask.npy`: `bool (224, 224)`, `True` on the tag's bounding box (the control patch). Stage B can use the text pixels or this box as the "tag region"; the box suits coarse heatmaps (Lisanne fixes the choice in the analysis plan).
+- `DATA_ROOT/masks/tag_mask.npy`: `bool (224, 224)`, `True` on the whole label (white box + text). This is the "tag region" for Stage B.
+- `DATA_ROOT/masks/text_mask.npy`: `bool (224, 224)`, `True` on the text pixels only.
+- `DATA_ROOT/masks/control_mask.npy`: `bool (224, 224)`, the same box as `tag_mask` (where the control patch goes).
 - The tag is always at the same position, so one mask serves all images. Code: `src/data/tags.py`.
 - `DATA_ROOT/test_sets/{original,tag,control}/<image_id>`: 224x224 grayscale PNGs for every test image.
 - `DATA_ROOT/test_sets/groups.csv`: `image_id, patient_id, label, in_explain_set, in_occlusion_set, aligned_version, conflicting_version`.

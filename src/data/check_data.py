@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 from PIL import Image
 
-from src.data.tags import control_mask, tag_mask
+from src.data.tags import control_mask, tag_mask, text_mask
 
 
 def main() -> None:
@@ -38,7 +38,7 @@ def main() -> None:
         print(f"Resized images: {len(split)} present, e.g. size {sample.size}, mode {sample.mode}")
 
     # Masks
-    for name, fn in [("tag_mask.npy", tag_mask), ("control_mask.npy", control_mask)]:
+    for name, fn in [("tag_mask.npy", tag_mask), ("text_mask.npy", text_mask), ("control_mask.npy", control_mask)]:
         saved = np.load(DATA_ROOT / "masks" / name)
         if not np.array_equal(saved, fn()):
             problems.append(f"{name} differs from the code (tag changed after freezing?)")

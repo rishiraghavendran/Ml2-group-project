@@ -10,3 +10,13 @@ Record every decision that changes the plan, a frozen item or a shared format. N
 | 2026-12-29 | Control patch = tag bounding box filled with the mean intensity of that box in the tagged image | Same size, position and mean intensity as the tag, without the text pattern | Proposed by Rishi |
 | 2026-12-29 | Tag applied after augmentation; p = 50% tags exactly half of training positives; validation never tagged | Tag position fixed for counterfactuals; exact shares; clean early stopping | Proposed by Rishi |
 | 2026-12-17 | Repository created; plan = revised proposal (17 Dec) | Start of implementation | Whole group |
+
+
+## 31 December: analysis plan frozen
+
+- Owner is now Sakshi only (Lisanne left the course).
+- Thresholds confirmed: 0.25 logit (absolute ACE) and 1.0 logit (delta_i), with reasons added.
+- ACE defined as in the proposal: mean of delta_i, separately for label 0 and label 1.
+- Detection AUROC is "not defined" if all or no images are above 1.0.
+- Explanation NCC removed: it needs extra maps of untagged images that are not planned.
+- Nived had seen early Grad-CAM and occlusion checks before the freeze. Both thresholds were in the draft on 29 December, before those models were trained.

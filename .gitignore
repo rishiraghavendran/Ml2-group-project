@@ -42,3 +42,7 @@ lightning_logs/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Tests and rehearsals
+.pytest_cache/
+configs/rehearsal/

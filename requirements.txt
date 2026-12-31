@@ -21,3 +21,6 @@ grad-cam             # pytorch-grad-cam (imported as pytorch_grad_cam)
 # Transformer relevance propagation (Chefer et al., 2021) is not on PyPI:
 # adapt the code from https://github.com/hila-chefer/Transformer-Explainability
 # into src/explain/ and note the source in the file header.
+
+# Tests
+pytest

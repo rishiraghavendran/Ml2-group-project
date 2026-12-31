@@ -14,3 +14,5 @@ All methods explain the Cardiomegaly output on the **tag** version of the 300 fi
 **Runtime benchmark by 21 Dec (Nived):** time Grad-CAM, occlusion and Integrated Gradients (a quick Captum call is enough; Rishi writes the full IG script later) on 20 images of the first trained model and project the total for about 16,200 maps; post the numbers in the group chat and in `docs/decisions.md`.
 
 All checkpoints must be saved to the shared `OUTPUT_ROOT`, so Rishi can run IG and occlusion on every model.
+
+Commands and design choices: `docs/training_and_explanations.md`.

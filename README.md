@@ -43,6 +43,8 @@ src/drain_check/    Rishi: optional chest-drain check (Pneumothorax)
 | `src/stage_a/`, `src/stats/` | Sakshi | Nived |
 | `src/stage_b/` | Lisanne | Sakshi |
 
+How to train, predict and make Grad-CAM or occlusion maps: `docs/training_and_explanations.md`.
+
 ## Setup (everyone, once)
 
 ```bash

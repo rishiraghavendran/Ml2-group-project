@@ -1,0 +1,26 @@
+run_name: resnet50_p50_s3
+model:
+  name: resnet50
+  pair: architecture
+data:
+  shortcut_level: 50
+  task: cardiomegaly
+  image_size: 224
+  negatives_per_positive: 3
+  split_seed: 42
+training:
+  seed: 3
+  lr: 0.001
+  batch_size: 32
+  max_epochs: 10
+  warmup_epochs: 1
+  weight_decay: 0.05
+  early_stopping_metric: val_auroc_clean
+  early_stopping_patience: 3
+  num_workers: 2
+  mixed_precision: true
+  grad_clip_norm: 1.0
+  freeze_backbone: false
+output:
+  checkpoint_dir: checkpoints/${run_name}
+  predictions_file: predictions/${run_name}.csv

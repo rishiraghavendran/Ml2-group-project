@@ -1,6 +1,6 @@
 # Analysis plan
 
-Owners: Sakshi and Lisanne. **To be completed and frozen on 21 December, before any Stage A or Stage B results exist.** After that date it is changed only by group agreement, recorded in `docs/decisions.md`.
+Owners: Sakshi. **To be completed and frozen on 31 December, before any Stage A or Stage B results exist.** After that date it is changed only by group agreement, recorded in `docs/decisions.md`.
 
 Status: DRAFT
 

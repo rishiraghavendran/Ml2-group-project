@@ -8,8 +8,8 @@ Status: DRAFT
 
 | Item | Value | Reason |
 | --- | --- | --- |
-| Negligible effect for the clean-model baseline (absolute ACE) | 0.25 logit (to confirm) | |
-| "Real" tag effect for detection AUROC (delta_i) | 1.0 logit (to confirm) | |
+| Negligible effect for the clean-model baseline (absolute ACE) | 0.25 logit | |
+| "Real" tag effect for detection AUROC (delta_i) | 1.0 logit | |
 | Decision threshold for flip rate | Youden index on clean validation set | |
 
 ## 2. Primary outcomes
@@ -22,7 +22,7 @@ Status: DRAFT
 - Flip rate, group AUROC gap, clean AUROC.
 - Pooled faithfulness correlation over all levels.
 - Detection AUROC, false-alarm rate on p = 0% models.
-- Confounder Sensitivity and Explanation NCC (Sun et al., 2023).
+- Confounder Sensitivity (Sun et al., 2023).
 - Occlusion: reported as a reference only, not ranked.
 
 ## 4. Statistics

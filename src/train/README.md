@@ -17,3 +17,5 @@ Each pair has 14 runs (3 learning rates + p = 50% and 100% + 2 extra seeds). Lea
 The two optional Pneumothorax models for the drain check are trained by **Rishi** with this same script (see `src/drain_check/`).
 
 Config names: `<model>_p<level>_s<seed>.yaml`; for the grid use `<model>_p0_s1_lr<value>.yaml`.
+
+Commands and design choices: `docs/training_and_explanations.md`.

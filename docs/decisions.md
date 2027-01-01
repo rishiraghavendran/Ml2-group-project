@@ -4,6 +4,9 @@ Record every decision that changes the plan, a frozen item or a shared format. N
 
 | Date | Decision | Why | Agreed by |
 | --- | --- | --- | --- |
+| 2026-12-31 | Learning rates: ResNet-50 1e-3 (3e-3 was added to the grid, because 1e-3 was its edge), DeiT-S 3e-5 | Best clean validation AUROC at p = 0% (0.9505 and 0.9467); fixed for all other runs of that model | Proposed by Nived |
+| 2026-12-31 | Extra file `predictions/<run_name>_val.csv`: clean validation logits, same columns, version `original`. TO CONFIRM by the group | Stage A needs validation logits for the flip-rate threshold | Proposed by Nived |
+| 2026-12-31 | Grad-CAM and occlusion maps are saved with negative values. TO CONFIRM by the group: Stage B uses `np.maximum(map, 0)` | `docs/file_formats.md` asks for raw values without clipping | Proposed by Nived |
 | 2026-12-29 | Views: PA only by default (`make_split --views PA`). TO CONFIRM by the group | AP images (often bedridden patients) make the heart look larger and could act as a second, unplanned shortcut for Cardiomegaly | Proposed by Rishi |
 | 2026-12-29 | Tag drawn as black text on a small white label box (2 px padding), instead of Sun et al.'s plain black text | Plain black text was invisible where the X-ray corner is black (seen in the real-data preview), so the tag's visibility and effect would depend on the image | Proposed by Rishi |
 | 2026-12-29 | Tag = "CXR-ROOM1", black, FreeMonoBold, size 13 at (14, 196) on 224x224; scaled from Sun et al. (2023), who use size 18 at (20, 280) on 320x320 | Keeps the planted shortcut comparable with the paper we extend | Proposed by Rishi; freezes once the data PR is merged |
